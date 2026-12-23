@@ -1,0 +1,17 @@
+# Run everything:  docker compose up --build
+# Needs server/.env (copy server/.env.example and fill in MONGO_URI).
+services:
+  server:
+    build: ./server
+    env_file: ./server/.env
+    ports:
+      - "3002:3002"
+  client:
+    build:
+      context: ./client
+      args:
+        VITE_API_URL: http://localhost:3002/api
+    ports:
+      - "8080:80"
+    depends_on:
+      - server
